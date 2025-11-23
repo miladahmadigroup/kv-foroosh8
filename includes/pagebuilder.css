@@ -1,0 +1,204 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+:root { 
+    --bs-body-font-family: 'Vazirmatn', sans-serif;
+    --accent-color: #06B6D4;
+    --base-font-size: 1em;
+}
+html { font-size: var(--base-font-size); }
+html, body {
+    height: 100vh;
+    overflow: hidden;
+}
+body { 
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: #F8F9FA;
+    display: flex;
+    flex-direction: column;
+}
+header {
+    flex-shrink: 0;
+}
+/* Header */
+#header-main { background-color: #FFFFFF; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); border-radius: 0px;  }
+#header-main .nav-link, #header-main .dropdown-item { color: #212529; transition: color 0.2s, background-color 0.2s, filter 0.2s; border-radius: 0.375rem; padding: 0.5rem 1rem; }
+#header-main .nav-link:hover, #header-main .nav-link:focus, #header-main .dropdown-item:hover, #header-main .dropdown-item:focus { color: #0056b3; }
+#header-main .dropdown-menu { background-color: #FFFFFF; border-color: rgba(33, 37, 41, 0.2); }
+#header-main .dropdown-item:hover, #header-main .dropdown-item:focus { background-color: rgba(33, 37, 41, 0.1); }
+#header-main .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(33, 37, 41, 0.75)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+#header-main .header-widget { color: #212529; font-size: 0.9em; }
+
+#header-main .nav-link.active, #header-main .dropdown-item.active { background-color: #06B6D4 !important; }
+@media (min-width: 768px) { #header-main .dropdown:hover .dropdown-menu { display: block; margin-top: 0; } }
+
+@media (max-width: 767.98px) {
+    #header-main .header-widgets-container {
+        width: 100%;
+        border-top: 1px solid rgba(33, 37, 41, 0.2);
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+    }
+}
+@media (min-width: 767.98px) {
+    #header-main .navbar-nav {
+        gap: 1rem;
+    }
+}
+
+/* --- FULL HEIGHT LAYOUT WITH INDEPENDENT SCROLL --- */
+.page-layout-wrapper {
+    flex-grow: 1;
+    display: flex;
+    overflow: hidden; /* Contain children */
+    min-height: 0; /* Fix flexbox overflow */
+    align-items: stretch;
+}
+.page-sidebar {
+    width: 256px;
+    background-color: #E9ECEF;
+    transition: width 0.3s ease;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.sidebar-content-wrapper {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding: 1rem; /* Replaces p-3 class */
+}
+.page-main-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    min-width: 0;
+    background-color: #F8F9FA;
+}
+.page-main-content {
+    color: #212529;
+    flex-grow: 1;
+}
+#footer-main {
+    flex-shrink: 0;
+}
+/* --- END OF LAYOUT --- */
+
+.page-sidebar.collapsed {
+    width: 72px;
+    overflow-x: hidden; /* Prevent horizontal scrollbar */
+}
+.page-sidebar.collapsed .sidebar-content-wrapper {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+.page-sidebar.collapsed .sidebar-text, 
+.page-sidebar.collapsed .toggle-arrow { 
+    display: none; 
+}
+.page-sidebar.collapsed .sidebar-menu .nav-link {
+    justify-content: center;
+}
+.page-sidebar.collapsed .sidebar-icon {
+    margin: 0 !important;
+}
+
+.sidebar-icon { width: 1.25rem; text-align: center; font-size: 1.1em; color: #9CA3AF; transition: color 0.2s; }
+.sidebar-menu .nav-item { margin-bottom: 0.25rem; }
+.sidebar-menu .nav-link { color: #454545; white-space: nowrap; border-radius: 0.375rem; transition: background-color 0.2s, color 0.2s, filter 0.2s, transform 0.2s; padding: 0.75rem 1rem; }
+.sidebar-menu .nav-link .sidebar-text { color: #454545; transition: color 0.2s; }
+.sidebar-menu .nav-link .toggle-arrow { transition: transform 0.2s ease; }
+.sidebar-menu .nav-link[aria-expanded="true"] .toggle-arrow { transform: rotate(180deg); }
+.sidebar-menu .nav-link:hover { background-color: rgba(255, 255, 255, 0.1); color: #06b6d4; }
+.sidebar-menu .nav-link:hover .sidebar-text, .sidebar-menu .nav-link:hover .sidebar-icon { color: #06b6d4; }
+
+/* --- Submenu Styles --- */
+/* Base styles for submenu links. Targeting .collapsing fixes the style delay on expand. */
+.sidebar-menu .collapse .nav-link,
+.sidebar-menu .collapsing .nav-link { 
+    font-size: 0.9em; 
+    background-color: rgba(0, 0, 0, 0.1); 
+    padding: 0.5rem 1rem 0.5rem 1.5rem;
+    color: #707070;
+    transition: none;
+}
+/* Ensure child elements also have no transition and inherit the correct color */
+.sidebar-menu .collapse .nav-link .sidebar-text, 
+.sidebar-menu .collapse .nav-link .sidebar-icon,
+.sidebar-menu .collapsing .nav-link .sidebar-text, 
+.sidebar-menu .collapsing .nav-link .sidebar-icon {
+    color: inherit; 
+    transition: none;
+}
+/* Hover styles for submenu links. Transition is re-introduced here for a smooth effect. */
+.sidebar-menu .collapse .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #06b6d4;
+    transition: background-color 0.2s, color 0.2s;
+}
+/* On hover, children inherit the color, so no extra rule is needed for them */
+
+
+
+                .page-sidebar .nav-link.active { background-color: #06B6D4 !important; }
+                .page-sidebar .nav-link.active .sidebar-text, .page-sidebar .nav-link.active, .page-sidebar .nav-link.active .sidebar-icon { color:  !important; }
+            
+
+.page-main-content > * + * { margin-top: 1.25rem; }
+.page-main-content p { line-height: 1.7; }
+.page-main-content h1, .page-main-content h2, .page-main-content h3, .page-main-content h4 { line-height: 1.4; }
+
+.page-main-content h1 { font-size: calc(1rem * 2.44140625); }
+.page-main-content h2 { font-size: calc(1rem * 1.953125); }
+.page-main-content h3 { font-size: calc(1rem * 1.5625); }
+.page-main-content h4 { font-size: calc(1rem * 1.25); }
+
+.sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 0.5rem; flex-shrink: 0; }
+.sidebar-footer .sidebar-toggler-btn { color: #454545; background-color: transparent; border: none; width: 100%; border-radius: 0.375rem; padding: 0.75rem 0.5rem; display: flex; align-items: center; justify-content: flex-start; gap: 0.5rem; white-space: nowrap; transition: background-color 0.2s, justify-content 0.3s; }
+.sidebar-footer .sidebar-toggler-btn:hover { background-color: rgba(255,255,255,0.1); }
+.sidebar-toggler-btn i { transition: transform 0.3s ease; transform: rotate(0deg); }
+.page-sidebar.collapsed .sidebar-toggler-btn { justify-content: center; }
+.page-sidebar.collapsed .sidebar-toggler-btn i { transform: rotate(180deg); }
+
+
+/* Footer */
+#footer-main { background-color: #E9ECEF; color: #495057; }
+#footer-main .footer-title { color: #212529; margin-bottom: 1.5rem; }
+#footer-main .nav.flex-column .nav-item { margin-bottom: 0.75rem; }
+#footer-main .footer-link { color: #495057; }
+#footer-main .footer-link:hover { color: #0056b3; }
+#footer-main .footer-social-link { color: #495057; font-size: 1.25rem; }
+#footer-main .footer-social-link:hover { color: #0056b3; }
+#footer-main .border-top { padding-top: 2.5rem !important; margin-top: 2.5rem !important; }
+#footer-main .footer-link.active { text-decoration: underline; text-decoration-color: #06B6D4; text-underline-offset: 4px; color: #06B6D4 !important; }
+
+/* --- CUSTOM SCROLLBARS --- */
+.sidebar-content-wrapper,
+.page-main-container {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #06B6D4 transparent;
+}
+
+.sidebar-content-wrapper::-webkit-scrollbar,
+.page-main-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+.sidebar-content-wrapper::-webkit-scrollbar-track,
+.page-main-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-content-wrapper::-webkit-scrollbar-thumb,
+.page-main-container::-webkit-scrollbar-thumb {
+    background-color: #06B6D4;
+    border-radius: 10px;
+    border: 3px solid transparent; /* Creates padding around thumb */
+    background-clip: content-box;
+}
+
+.sidebar-content-wrapper::-webkit-scrollbar-thumb:hover,
+.page-main-container::-webkit-scrollbar-thumb:hover {
+    filter: brightness(120%);
+}
